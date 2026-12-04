@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/order_db}
+    username: ${DB_USERNAME:order_user}
+    password: ${DB_PASSWORD:order_pass}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 2000
+            read-timeout: 5000
+
+courier-service:
+  url: ${COURIER_SERVICE_URL:http://localhost:8082}
+  available-path: ${COURIER_AVAILABLE_PATH:/api/courier/available}
+
+delivery:
+  messaging:
+    exchange: ${DELIVERY_EXCHANGE:order.exchange}
+  pricing:
+    base-fee: ${PRICING_BASE_FEE:2.00}
+    per-km: ${PRICING_PER_KM:0.80}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
